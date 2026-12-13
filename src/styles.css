@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: system-ui, 'Segoe UI', sans-serif; background: #0b0e14; color: #e5e7eb; }
+button { cursor: pointer; font: inherit; }
+input, textarea { font: inherit; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+.toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 14px; background: #11151f; border-bottom: 1px solid #232838; z-index: 10;
+}
+.toolbar .brand { font-weight: 700; font-size: 17px; margin-right: 8px; }
+.toolbar .spacer { flex: 1; }
+.btn {
+  background: #1b2130; color: #e5e7eb; border: 1px solid #2c3448;
+  border-radius: 8px; padding: 7px 12px; font-size: 14px;
+}
+.btn:hover { background: #242c40; }
+.btn.primary { background: #b45309; border-color: #d97706; color: #fff; font-weight: 600; }
+.btn:disabled { opacity: .55; cursor: default; }
+.saved { color: #86efac; font-size: 13px; }
+.main { flex: 1; display: flex; min-height: 0; }
+.canvas-wrap { flex: 1; min-width: 0; }
+.react-flow { background: #0b0e14; }
+
+.node-card {
+  width: 250px; background: #151a26; border: 1.5px solid; border-radius: 12px;
+  padding: 10px 12px; color: #e5e7eb; font-size: 13px;
+}
+.node-card.selected { box-shadow: 0 0 0 2px #facc15; }
+.node-card .node-kind { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.node-card .node-title { font-weight: 700; font-size: 15px; margin: 2px 0 6px; }
+.node-card .node-summary { color: #9ca3af; white-space: pre-wrap; word-break: break-word; max-height: 84px; overflow: hidden; }
+.node-card .thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.node-card .thumbs img { width: 68px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #2c3448; }
+
+.panel {
+  width: 360px; flex-shrink: 0; background: #11151f; border-left: 1px solid #232838;
+  padding: 16px; overflow-y: auto;
+}
+.panel h2 { font-size: 16px; margin: 0 0 4px; }
+.panel .hint { color: #9ca3af; font-size: 13px; margin: 0 0 14px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #cbd5e1; }
+.field input[type='text'], .field textarea {
+  width: 100%; background: #0b0e14; color: #e5e7eb; border: 1px solid #2c3448;
+  border-radius: 8px; padding: 8px 10px; font-size: 14px;
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.panel .thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel .thumbs figure { margin: 0; text-align: center; }
+.panel .thumbs img { width: 96px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid #2c3448; }
+.panel .thumbs figcaption { font-size: 11px; color: #9ca3af; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.warn { background: #3a2a08; border: 1px solid #a16207; color: #fde68a; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+.ok { background: #052e16; border: 1px solid #15803d; color: #bbf7d0; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+pre.prompt {
+  background: #0b0e14; border: 1px solid #2c3448; border-radius: 8px; padding: 12px;
+  white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 320px; overflow-y: auto;
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.danger { color: #fca5a5; border-color: #7f1d1d; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal { background: #151a26; border: 1px solid #2c3448; border-radius: 14px; padding: 22px; width: min(560px, 92vw); max-height: 86vh; overflow-y: auto; }
+.modal h2 { margin-top: 0; }
+.env-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #232838; font-size: 14px; }
+.env-row .detail { color: #9ca3af; font-size: 12px; }
+.badge-ok { color: #86efac; font-weight: 700; }
+.badge-miss { color: #fca5a5; font-weight: 700; }
