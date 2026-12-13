@@ -8,6 +8,8 @@ export interface MediaAsset {
   path?: string;
 }
 
+export type ProductionStatus = 'not-started' | 'waiting' | 'has-clip' | 'error';
+
 export interface CanvasNodeData {
   title: string;
   /** Id chuỗi nhân vật; 3 node Ảnh/Voice/Quy tắc của cùng nhân vật dùng chung id này. */
@@ -20,6 +22,13 @@ export interface CanvasNodeData {
   appearanceRules?: string;
   styleBlock?: string;
   scenePrompt?: string;
+  /** Node Video: trạng thái sản xuất (GĐ2). */
+  productionStatus?: ProductionStatus;
+  productionNote?: string;
+  /** Node Video: clip kết quả đã gắn (tải từ máy hoặc FFmpeg tạo từ keyframe). */
+  clip?: MediaAsset | null;
+  /** Node Video: ảnh keyframe đã chọn/tải lên để tạo clip local bằng FFmpeg. */
+  keyframe?: MediaAsset | null;
   [key: string]: unknown;
 }
 

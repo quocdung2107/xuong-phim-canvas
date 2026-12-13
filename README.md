@@ -1,83 +1,79 @@
-# Xưởng Phim Canvas — app thật (Giai đoạn 1)
+# Xưởng Phim Canvas — app thật (Giai đoạn 2)
 
 Màn làm việc dạng canvas để giữ **đồng nhất nhân vật và voice** xuyên suốt dự án phim AI:
 mỗi nhân vật là một chuỗi **Ảnh tham chiếu → Voice → Quy tắc ngoại hình**, hội tụ vào
-**Node Prompt → Node Video**, nơi app tự gom thành một "gói tạo video" duy nhất.
-
-Đây là bản app thật chạy trên máy Windows của bạn, làm tiếp từ prototype Muse đã duyệt
-ngày 13/12/2026.
+**Node Prompt → Node Video**, nơi app tự gom thành một "gói tạo video" duy nhất —
+và từ GĐ2, đi tiếp tới **clip thật và phim hoàn chỉnh** ngay trong app.
 
 ## Cách chạy (chỉ cần bấm đúp)
 
-1. Cài **Node.js bản LTS** từ https://nodejs.org (nếu máy chưa có — bấm Next tới hết).
-2. Bấm đúp file **`chay-app.bat`** trong thư mục này.
-   - Lần đầu, app tự cài thư viện (mất vài phút, cứ để cửa sổ đen chạy, đừng tắt).
-   - Các lần sau mở nhanh hơn nhiều.
-3. Cửa sổ app hiện ra là dùng được. Đóng cửa sổ app để thoát.
+1. Cài **Node.js bản LTS** từ https://nodejs.org (nếu máy chưa có).
+2. Bấm đúp **`chay-app.bat`**. Lần đầu app tự cài thư viện; nếu Electron chưa tải
+   được file chạy, file bat tự tải lại qua 3 cách. `chay-ban-web.bat` là bản web dự phòng.
+3. Để tạo/ghép clip cần thêm **FFmpeg** trên máy: mở PowerShell gõ
+   `winget install Gyan.FFmpeg`, xong mở lại app, bấm nút **Môi trường** kiểm tra.
 
-> Cửa sổ đen (Terminal) chỉ là nơi app in thông báo. Bạn không cần gõ lệnh gì cả.
-> Nếu có lỗi, chụp màn hình cửa sổ đen gửi lại để sửa.
+## Video đầu tiên — từng bước (không cần AI video)
 
-## Dùng thế nào
+1. Bấm **Chọn thư mục dự án**, chọn/tạo một thư mục trống cho dự án phim.
+2. Thêm chuỗi nhân vật, tải ảnh tham chiếu (PNG/JPG), file voice mẫu, viết quy tắc.
+   Hoặc **Nhập JSON** bộ file mẫu test để có sẵn Bíp & Mầm đủ file.
+3. Nối dây Ảnh → Voice → Quy tắc → Prompt → Video; viết style block + prompt cảnh.
+4. Bấm **Node Video** → chọn ảnh keyframe (bấm vào ảnh tham chiếu, hoặc tải ảnh riêng)
+   → bấm **Tạo clip từ ảnh keyframe bằng FFmpeg**.
+   App tạo clip **10 giây** zoom/dolly chậm 1280×720, gắn voice mẫu của các nhân vật
+   nối tuần tự làm tiếng, lưu vào `assets/output/`, tự gắn clip vào node và chuyển
+   trạng thái **Đã có clip**. Xem preview ngay trong panel.
+5. Thêm cảnh: thêm Node Video nữa (kéo vị trí trái → phải theo thứ tự phim),
+   lặp lại bước 4 cho từng cảnh.
+6. Bấm **Hàng đợi** xem mọi cảnh + trạng thái + mảnh còn thiếu, bấm tên cảnh để nhảy tới.
+7. Bấm **Ghép phim bằng FFmpeg**: app nối mọi clip đã gắn theo thứ tự trái → phải
+   thành `output/phim-hoan-chinh.mp4` trong thư mục dự án.
 
-1. Bấm **+ Thêm chuỗi nhân vật** cho mỗi nhân vật; đặt tên ở panel bên phải
-   (đổi tên một chỗ, cả chuỗi tự đổi theo).
-2. **Node Ảnh**: tải ảnh tham chiếu của nhân vật từ máy.
-3. **Node Voice**: tải file audio giọng mẫu, viết quy tắc cách nói/xưng hô + đặc điểm giọng.
-4. **Node Quy tắc**: viết ngoại hình cố định — phần không bao giờ được đổi.
-5. Nối dây bằng cách kéo từ cổng tròn bên phải node này sang cổng bên trái node kia:
-   Ảnh → Voice → Quy tắc → Prompt → Video.
-6. **Node Prompt**: viết style block (phong cách + camera) và prompt của cảnh.
-7. Bấm **Node Video**: app tự biên dịch gói (prompt cuối + ảnh tham chiếu + voice +
-   checklist cảnh báo mảnh còn thiếu). Bấm **Copy prompt cuối**, dán vào công cụ tạo
-   video của bạn kèm ảnh tham chiếu và file voice mẫu.
-8. Mọi thay đổi **tự lưu**. Bấm **Chọn thư mục dự án** để lưu vào thư mục thật trên máy
-   (`project.json` + thư mục `assets/` chứa ảnh/voice). **Sao lưu dự án (JSON)** /
-   **Nhập JSON** để mang dự án đi nơi khác.
-9. Nút **Môi trường** kiểm tra thật Python / FFmpeg / VieNeu-TTS có trên máy bạn chưa
-   (chuẩn bị cho Giai đoạn 2).
+## Đường AI video ngoài (bán tự động)
 
-Dữ liệu **Bíp & Mầm** là dữ liệu mẫu, sửa/xóa thoải mái. Mẫu cố ý thiếu file voice để
-bạn thấy checklist cảnh báo hoạt động.
+1. Bấm Node Video → **Xuất gói tạo video**: app ghi vào
+   `goi-tao-video/<tên cảnh>/` gồm `prompt.txt`, `huong-dan.txt`,
+   thư mục `anh-tham-chieu/` và `voice/`.
+2. Mang gói sang công cụ tạo video của bạn (Meta AI / Kling / Flow...):
+   đính kèm ảnh tham chiếu, dán prompt, tạo clip, tải về.
+3. Quay lại app, Node Video → **gắn clip kết quả** (mp4/webm): xem preview,
+   trạng thái tự thành Đã có clip, rồi ghép phim như bước 7 ở trên.
 
-## Giới hạn Giai đoạn 1 (nói rõ, không giả lập)
+## Trạng thái sản xuất
 
-- **Chưa tự tạo voice**: Node Voice quản lý file giọng mẫu + quy tắc giọng.
-  Tạo/lồng tiếng thật bằng VieNeu-TTS là Giai đoạn 2.
-- **Chưa tự tạo/ghép video**: Node Video biên dịch gói + copy prompt (bán tự động —
-  bạn dán vào công cụ tạo video, duyệt, lưu clip). Ghép clip + lồng voice + phụ đề
-  bằng FFmpeg là Giai đoạn 2.
-- Chạy bản web (`npm run dev`) thì dự án lưu trong trình duyệt; chạy bằng
-  `chay-app.bat` (Electron) mới lưu vào thư mục thật và kiểm tra được môi trường máy.
+Mỗi Node Video có trạng thái **Chưa tạo / Đang chờ tạo / Đã có clip / Lỗi**
+(hiện badge trên node, sửa được trong panel). Xuất gói xong tự chuyển Đang chờ tạo;
+gắn/tạo clip xong tự thành Đã có clip; FFmpeg lỗi thì trạng thái Lỗi kèm lý do.
 
-## Lộ trình Giai đoạn 2
+## Lưu ý thật (không giả lập)
 
-1. **VieNeu-TTS thật**: nhập thoại → tạo file voice theo giọng mẫu đã khóa của nhân vật
-   (adapter đã có sẵn interface trong `src/adapters/voice.ts`).
-2. **FFmpeg thật**: ghép các clip + lồng voice + phụ đề thành phim
-   (interface trong `src/adapters/video.ts`).
-3. **Hàng đợi video bán tự động**: mở tab công cụ tạo video ngay trong app
-   (partition riêng như app Hội Đồng), app chuẩn bị gói, bạn dán/duyệt/lưu từng cảnh.
+- Tạo clip keyframe + ghép phim là **FFmpeg thật** chạy trên máy bạn; thiếu FFmpeg
+  app báo rõ và hướng dẫn cài, không chạy giả. Bản web không có FFmpeg/thư mục dự án:
+  chỉ biên dịch gói, copy/tải prompt.txt và gắn clip xem preview (clip lớn >20MB
+  lưu trong trình duyệt dễ đầy — nên dùng app Electron).
+- Clip keyframe là ảnh tĩnh chuyển động zoom + voice — không phải AI video chuyển
+  động nhân vật. Muốn nhân vật cử động thật thì dùng đường AI video ngoài ở trên.
+- Tạo voice mới bằng VieNeu-TTS vẫn là giai đoạn sau; hiện app dùng file voice mẫu
+  bạn tải lên.
+- Mọi thay đổi tự lưu vào `project.json` + `assets/` trong thư mục dự án.
 
 ## Kiến trúc (cho người sửa code)
 
-- **Electron** (shell Windows) + **React + TypeScript + Vite** + **@xyflow/react**
-  (React Flow, MIT) cho canvas.
-- Repo ngoài đứng sau adapter, không trộn code: VieNeu-TTS (Apache-2.0) ở
-  `src/adapters/voice.ts`, FFmpeg (LGPL) ở `src/adapters/video.ts`. GĐ1 hai adapter
-  chỉ phát hiện môi trường qua IPC + định nghĩa interface cho GĐ2.
-- **Prompt compiler** là module domain thuần ở `src/domain/compiler.ts` (có test):
-  Node Video gom mọi node thượng nguồn thành gói — đây là nguồn sự thật cho tính
-  đồng nhất, thay vì copy tay từng mảnh.
-- Renderer không chạm đĩa trực tiếp; mọi đọc/ghi file đi qua preload bridge
-  (`electron/preload.cjs` → `electron/main.cjs`).
+- **Electron** + **React + TypeScript + Vite** + **@xyflow/react** (React Flow, MIT).
+- **Prompt compiler** domain thuần `src/domain/compiler.ts`; trạng thái/hàng đợi/thứ tự
+  clip ở `src/domain/production.ts` (đều có test).
+- **FFmpeg** (LGPL) chạy trong main process `electron/ffmpeg.cjs` qua preload bridge:
+  `createKeyframeClip` (zoompan + concat voice), `assembleFilm` (chuẩn hóa 1280×720
+  25fps, re-encode, clip không tiếng được đệm im lặng), `exportPackage`.
+- Renderer không chạm đĩa trực tiếp; mọi đọc/ghi qua `electron/preload.cjs`.
 
 ## Lệnh cho người quen Terminal
 
 ```bash
 npm install     # cài thư viện (lần đầu)
 npm run dev     # chạy bản web để xem nhanh giao diện
-npm test        # chạy test prompt compiler + chuỗi nhân vật
+npm test        # test compiler + chuỗi nhân vật + sản xuất GĐ2
 npm run build   # kiểm tra type + đóng gói giao diện vào dist/
 npm run app     # build rồi mở app Electron
 ```

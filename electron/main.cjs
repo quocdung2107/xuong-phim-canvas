@@ -2,6 +2,7 @@ const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const { execFile } = require('node:child_process');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const ffmpegTools = require('./ffmpeg.cjs');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -93,6 +94,34 @@ ipcMain.handle('asset:save', async (_e, dir, fileName, dataUrl) => {
   await fs.writeFile(path.join(assetsDir, safeName), Buffer.from(base64, 'base64'));
   return `assets/${safeName}`;
 });
+
+ipcMain.handle('asset:read', async (_e, dir, relativePath) => {
+  try {
+    const file = path.join(dir, relativePath);
+    const data = await fs.readFile(file);
+    const ext = path.extname(file).toLowerCase();
+    const mime = { '.mp4': 'video/mp4', '.webm': 'video/webm', '.png': 'image/png',
+      '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav' }[ext]
+      || 'application/octet-stream';
+    return `data:${mime};base64,${data.toString('base64')}`;
+  } catch {
+    return null;
+  }
+});
+
+function progressSender(event) {
+  return (line) => {
+    if (!event.sender.isDestroyed()) event.sender.send('ffmpeg:progress', line);
+  };
+}
+
+ipcMain.handle('package:export', async (_e, dir, req) => ffmpegTools.exportPackage(dir, req));
+
+ipcMain.handle('ffmpeg:keyframeClip', async (event, dir, req) =>
+  ffmpegTools.createKeyframeClip(dir, req, progressSender(event)));
+
+ipcMain.handle('ffmpeg:assemble', async (event, dir, clips) =>
+  ffmpegTools.assembleFilm(dir, clips, progressSender(event)));
 
 app.whenReady().then(() => {
   createWindow();

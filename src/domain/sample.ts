@@ -71,7 +71,7 @@ export function sampleProject(): ProjectFile {
       },
       {
         id: 'video-1', kind: 'video', position: { x: 1380, y: 170 },
-        data: { title: 'Tạo video tuỳ chỉnh' },
+        data: { title: 'Tạo video tuỳ chỉnh', productionStatus: 'not-started', clip: null, keyframe: null },
       },
     ],
     edges: [
