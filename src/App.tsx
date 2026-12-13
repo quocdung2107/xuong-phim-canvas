@@ -105,6 +105,8 @@ export default function App() {
   const [env, setEnv] = useState<EnvironmentReport | null>(null);
   const [envBusy, setEnvBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const [measured, setMeasured] = useState<Record<string, { width: number; height: number }>>({});
+  const [fitKey, setFitKey] = useState(0);
   const importRef = useRef<HTMLInputElement>(null);
   const bridge = getBridge();
   const firstSave = useRef(true);
@@ -135,9 +137,10 @@ export default function App() {
         type: 'canvas',
         position: n.position,
         selected: n.id === selectedId,
+        measured: measured[n.id],
         data: { ...n.data, kind: n.kind },
       })),
-    [nodes, selectedId],
+    [nodes, selectedId, measured],
   );
 
   const flowEdges: Edge[] = useMemo(
@@ -168,6 +171,14 @@ export default function App() {
         .map((n) => ({ ...n, position: posById.get(n.id)! }));
     });
     for (const c of changes) {
+      if (c.type === 'dimensions' && c.dimensions) {
+        const { width, height } = c.dimensions;
+        setMeasured((prev) =>
+          prev[c.id]?.width === width && prev[c.id]?.height === height
+            ? prev
+            : { ...prev, [c.id]: { width, height } },
+        );
+      }
       if (c.type === 'remove') {
         setEdges((prev) => prev.filter((e) => e.source !== c.id && e.target !== c.id));
         setSelectedId((cur) => (cur === c.id ? null : cur));
@@ -213,6 +224,7 @@ export default function App() {
       },
     ]);
     setSelectedId(id);
+    setTimeout(() => setFitKey((k) => k + 1), 60);
   };
 
   const addChain = () => {
@@ -225,6 +237,7 @@ export default function App() {
     setEdges((prev) => [...prev, ...chainEdges]);
     setSelectedId(chainNodes[2].id);
     setNotice('Đã thêm chuỗi nhân vật — đổi tên ở panel bên phải, cả chuỗi tự đổi theo.');
+    setTimeout(() => setFitKey((k) => k + 1), 60);
   };
 
   const deleteSelected = () => {
@@ -323,6 +336,7 @@ export default function App() {
           </button>
         ))}
         <button className="btn primary" onClick={addChain}>+ Thêm chuỗi nhân vật</button>
+        <button className="btn" onClick={() => setFitKey((k) => k + 1)}>Căn giữa</button>
         <span className="spacer" />
         {savedAt && <span className="saved">✓ Đã lưu lúc {savedAt}</span>}
         {bridge && (
@@ -350,6 +364,7 @@ export default function App() {
       <div className="main">
         <div className="canvas-wrap">
           <ReactFlow
+            key={fitKey}
             nodes={flowNodes}
             edges={flowEdges}
             nodeTypes={nodeTypes}
